@@ -42,6 +42,7 @@ export function SiteForm({
   const [siteId, setSiteId] = useState(site?.id ?? "");
   const [photosBusy, setPhotosBusy] = useState(false);
   const [mapsInvalid, setMapsInvalid] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   function ensureSiteId() {
     if (siteId) return siteId;
@@ -116,6 +117,7 @@ export function SiteForm({
         <SiteActivities initialActivities={activities} />
       </Panel>
       {state.error && <p role="alert" className="form-error">{state.error}</p>}
+      {deleteError && <p role="alert" className="form-error">{deleteError}</p>}
       <div className="actions">
         <Button type="submit" disabled={pending || photosBusy || mapsInvalid}>
           {pending ? "Guardando…" : site ? "Guardar sitio" : "Crear sitio"}
@@ -127,11 +129,13 @@ export function SiteForm({
             onClick={async () => {
               if (!(await confirmAction({
                 title: `¿Eliminar «${site.name}»?`,
-                body: "Se quita de la web y de los servicios vinculados. No se puede deshacer.",
+                body: "Se quita de la web. Si tiene negocios vinculados, " +
+                  "primero hay que quitarlos. No se puede deshacer.",
                 confirmLabel: "Eliminar sitio",
                 danger: true,
               }))) return;
-              await deleteTouristSiteAction(site.id);
+              const result = await deleteTouristSiteAction(site.id);
+              if (result.error) setDeleteError(result.error);
             }}
           >
             Eliminar sitio

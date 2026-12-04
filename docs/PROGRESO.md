@@ -6,6 +6,12 @@ Registro compartido entre las sesiones de Claude en local y en la nube. Cubre am
 > **Regla estricta de sincronización.** Antes de empezar: pull en ambos repos y leer esta
 > bitácora. Al terminar: actualizarla, commit y push. Claude debe recordarlo siempre.
 
+## Borrado de sitios (2026-12-04)
+
+- Eliminado el sitio de prueba «aña» (slug `ana`) y sus 3 negocios de prueba, por confirmación del usuario.
+- Causa del botón «Eliminar sitio» sin efecto: un negocio publicado con `tourist_site_id` impide
+  borrar el sitio (FK sin cascada), y el panel descartaba el error. Ahora el panel muestra el motivo.
+
 ## Iconos de actividades y scroll del panel (2026-11-26)
 
 - Decisión del usuario: la API antigua se mantiene por ahora (el prerregistro la usa).
