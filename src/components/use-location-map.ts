@@ -55,7 +55,8 @@ export function useLocationMap(point: Point | null, onPick: (point: Point) => vo
       markerRef.current?.remove();
       markerRef.current = null;
       if (!point) return;
-      const icon = L.divIcon({ html: PIN, className: "", iconSize: [28, 28], iconAnchor: [14, 28] });
+      const icon = L.divIcon(
+        { html: PIN, className: "", iconSize: [28, 28], iconAnchor: [14, 28] });
       const marker = L.marker([point.latitude, point.longitude], { icon, draggable: true });
       marker.on("dragend", () => {
         const { lat, lng } = marker.getLatLng();
