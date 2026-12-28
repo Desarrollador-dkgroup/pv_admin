@@ -1,5 +1,6 @@
 "use server";
 
+import { readLocation } from "@/lib/panel-location";
 import { extractMapsEmbedUrl } from "@/lib/panel-maps";
 import { slugCandidates, slugify } from "@/lib/panel-slug";
 
@@ -61,6 +62,8 @@ export async function saveMerchantServiceAction(
   const mapsRaw = text(formData, "maps_embed");
   const mapsUrl = mapsRaw ? extractMapsEmbedUrl(mapsRaw) : null;
   if (mapsRaw && !mapsUrl) return { error: "Ese enlace de Google Maps no es válido." };
+  const location = readLocation(formData);
+  if (!location) return { error: "El punto del mapa no es válido." };
 
   const intent = text(formData, "intent");
   const description = text(formData, "description");
@@ -74,6 +77,7 @@ export async function saveMerchantServiceAction(
     destination_province_id: destinationId,
     address: nullable(text(formData, "address")),
     maps_embed_url: mapsUrl,
+    ...location,
     description,
     search_description: searchDescription,
   };
@@ -258,6 +262,8 @@ export async function saveServiceAction(
   if (mapsRaw && !mapsUrl) {
     return { error: "Ese código no es un mapa de Google válido." };
   }
+  const location = readLocation(formData);
+  if (!location) return { error: "El punto del mapa no es válido." };
 
   const intent = text(formData, "intent");
   const selectedStatus = text(formData, "status") || "draft";
@@ -279,6 +285,7 @@ export async function saveServiceAction(
     description: text(formData, "description"),
     address: nullable(text(formData, "address")),
     maps_embed_url: mapsUrl,
+    ...location,
     base_price_cents: basePriceCents,
     hospedaje_type_id: isStaff || !existing
       ? nullable(lodgingTypeId)

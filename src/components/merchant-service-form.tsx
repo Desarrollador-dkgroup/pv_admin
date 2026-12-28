@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type FormEvent, startTransition, useActionState, useState } from "react";
 import { saveMerchantServiceAction } from "@/app/panel/actions";
+import { LocationPicker } from "@/components/location-picker";
 import { ServiceSitePicker, type DestinationOption, type SiteOption } from "@/components/panel-service-site-picker";
 import { Button, Panel } from "@/components/ui";
 import { extractMapsEmbedUrl } from "@/lib/panel-maps";
@@ -78,6 +79,7 @@ export function MerchantServiceForm({
           />
           {mapInput.trim() && !mapUrl && <small className="form-error">Revisa el enlace del mapa.</small>}
         </label>
+        <LocationPicker latitude={service.latitude} longitude={service.longitude} />
         <fieldset className="choice-group">
           <legend>Comodidades que aparecen en la ficha</legend>
           {amenities.map((amenity) => (

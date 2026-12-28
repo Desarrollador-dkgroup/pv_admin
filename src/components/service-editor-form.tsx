@@ -16,6 +16,7 @@ import {
   type SiteOption,
 } from "@/components/panel-service-site-picker";
 import { saveServiceAction } from "@/app/panel/actions";
+import { LocationPicker } from "@/components/location-picker";
 import { DeleteOwnServiceButton } from "@/components/panel-own-service-status";
 import { extractMapsEmbedUrl } from "@/lib/panel-maps";
 import { canManageCatalog, type PanelRole } from "@/types/panel";
@@ -242,6 +243,7 @@ export function ServiceEditorForm(props: Props) {
         <MapsEmbedField
           initial={service.maps_embed_url == null ? "" : String(service.maps_embed_url)}
         />
+        <LocationPicker latitude={service.latitude} longitude={service.longitude} />
         {categoryId !== "actividades" && (
           <fieldset className="choice-group">
             <legend>Servicios y comodidades</legend>
