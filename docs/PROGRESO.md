@@ -537,3 +537,4 @@ Por verificar:
 - 2026-12-28 (nube, sitio público): imagen principal nueva y bloque `previews` en wrangler.jsonc; barras de navegación con Tailwind, pastilla deslizante y fundido entre secciones; calendario propio en las reservas (commit `cc599cd`).
 - 2026-12-28 (nube): mapa con punto exacto. Migración 202612280001_service_location (latitude y longitude en services, aplicada en producción). Panel: el local o el admin marca el punto. Sitio: mapa Leaflet/OpenStreetMap en categorías y promociones. Pendiente: marcar los puntos de cada local.
 - 2026-12-28 (nube): puntos APROXIMADOS en las 60 fichas demo (migración 202612280002_demo_service_locations). Quitarlos o corregirlos antes de publicar fichas reales.
+- 2026-12-28 (nube, sitio público): Buscar tiene mapa con todos los lugares, filtro por categoría y por texto.
