@@ -534,3 +534,4 @@ Por verificar:
 - 2026-11-25 (nube): Solicitudes: tarjeta rediseñada; datos en dos columnas en laptop y apilados en celular; acciones alineadas.
 - 2026-11-25 (nube): Anuncios: las solicitudes de anuncio se pueden eliminar, con confirmación. No se borran el anuncio ni sus imágenes.
 - 2026-12-23 (nube): evidencia de reservas (migración 202612230001_reservation_evidence). Nuevas tablas reservation_payments (cobros de PagueloFacil), payment_webhook_events y reservation_events (bitácora). Las dos últimas son de solo inserción (trigger que bloquea UPDATE y DELETE). Solo administradores leen. Aplicada en producción tras probarla con ROLLBACK. Falta el código que escribe en ellas (webhook y flujo de reservas).
+- 2026-12-28 (nube, sitio público): imagen principal nueva y bloque `previews` en wrangler.jsonc; barras de navegación con Tailwind, pastilla deslizante y fundido entre secciones; calendario propio en las reservas (commit `cc599cd`).
